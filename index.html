@@ -89,8 +89,11 @@ p b{color:var(--accent-d)}
 .arena{position:relative;height:min(360px,48vh);border-radius:24px;overflow:hidden;margin-bottom:6px;touch-action:manipulation;background:linear-gradient(180deg,#1a2f4f,#1d4a3f);border:2px solid var(--line)}
 .runner{position:absolute;transition:left .16s ease-out,top .16s ease-out;white-space:nowrap}
 .score{font-family:Comfortaa,sans-serif;font-size:22px;font-weight:700;margin-bottom:10px;color:var(--accent-d)}
-.flake{position:absolute;top:-60px;font-size:40px;line-height:1;padding:8px;background:none;border:0;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(calc(min(360px,48vh) + 80px)) rotate(300deg)}}
+.flake{position:absolute;top:-90px;line-height:0;padding:6px;background:none;border:0;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(calc(min(360px,48vh) + 110px)) rotate(var(--rot,300deg))}}
+.flake img{display:block;height:64px;width:auto;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}
+.wanted{display:flex;justify-content:center;gap:14px;margin:4px 0 8px}
+.wanted img{height:72px;width:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
 .pop{position:absolute;font-family:Comfortaa,sans-serif;font-weight:700;font-size:22px;pointer-events:none;animation:pop .7s forwards}
 @keyframes pop{to{transform:translateY(-40px);opacity:0}}
 /* конверт */
@@ -290,10 +293,13 @@ function runaway(s) {
 /* ===== 4. Ловим снежинки ===== */
 function flakes(s) {
   const GOAL = 15;
+  const GIRLS = ['img/girl1.png', 'img/girl2.png'];
+  [...GIRLS, 'img/man.png'].forEach(src => { new Image().src = src; }); // прогрев, чтобы не мигали
   s.innerHTML = `
-    <h2>Ой, пока мы его ловили, подарок завалило снегом ❄️</h2>
-    <p>Чтобы откопать, соберите <b>${GOAL} снежинок</b>.<br>Огоньки 🔥 не трогать: они растапливают собранное!</p>
-    <div class="score">❄️ <span>0</span> / ${GOAL}</div>
+    <h2>Ой, пока мы его ловили, подарок окружили! 😱</h2>
+    <div class="wanted"><img src="img/girl1.png" alt="Лиза"><img src="img/girl2.png" alt="Соня"></div>
+    <p>Собирайте только <b>Лизу и Соню</b>, иначе будет плохо!<br>Чтобы добраться до подарка, поймайте ${GOAL}.</p>
+    <div class="score"><span>0</span> / ${GOAL}</div>
     <div class="arena"></div>`;
   const arena = s.querySelector('.arena'), score = s.querySelector('.score span');
   let n = 0, done = false;
@@ -306,9 +312,13 @@ function flakes(s) {
     if (done) return;
     const fire = Math.random() < (n >= 8 ? 0.5 : 0.4); // ближе к цели огоньков ещё больше
     const f = document.createElement('button');
-    f.className = 'flake'; f.textContent = fire ? '🔥' : '❄️';
-    f.setAttribute('aria-label', fire ? 'Огонёк' : 'Снежинка');
-    f.style.left = Math.random() * (arena.clientWidth - 56) + 'px';
+    f.className = 'flake';
+    const img = document.createElement('img');
+    img.src = fire ? 'img/man.png' : GIRLS[Math.floor(Math.random() * GIRLS.length)];
+    img.alt = ''; img.draggable = false; f.append(img);
+    f.setAttribute('aria-label', fire ? 'Дядька' : 'Девочка');
+    f.style.setProperty('--rot', (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 180) + 'deg');
+    f.style.left = Math.random() * (arena.clientWidth - 70) + 'px';
     f.style.animationDuration = (fire ? 1.8 + Math.random() * 0.8 : 1.4 + Math.random() * 0.9) + 's';
     f.addEventListener('pointerdown', e => {
       e.preventDefault();
@@ -322,7 +332,7 @@ function flakes(s) {
       if (n >= GOAL) {
         done = true;
         arena.querySelectorAll('.flake').forEach(el => el.remove());
-        score.parentElement.innerHTML = 'Готово! Руки ледяные, зато справились 🧤';
+        score.parentElement.innerHTML = 'Готово! Путь к подарку свободен 🎉';
         setTimeout(() => go(5), 1200);
       }
     });
