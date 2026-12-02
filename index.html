@@ -93,10 +93,6 @@ p b{color:var(--accent-d)}
 @keyframes fall{to{transform:translateY(calc(min(360px,48vh) + 80px)) rotate(300deg)}}
 .pop{position:absolute;font-family:Comfortaa,sans-serif;font-weight:700;font-size:22px;pointer-events:none;animation:pop .7s forwards}
 @keyframes pop{to{transform:translateY(-40px);opacity:0}}
-.oath{text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:22px;padding:2px 16px;margin-bottom:10px}
-.oath label{display:flex;gap:12px;align-items:flex-start;padding:13px 0;font-size:16px;line-height:1.4;cursor:pointer;border-bottom:2px dotted var(--line)}
-.oath label:last-child{border:0}
-.oath input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:0}
 /* конверт */
 .env{position:relative;width:min(280px,100%);height:180px;margin:118px auto 26px;cursor:pointer;perspective:800px}
 .env .back{position:absolute;inset:0;background:#a8302a;border-radius:14px}
@@ -146,10 +142,10 @@ const TICKETS = [
   { file: 'tickets/ticket2.bin', name: 'Сергей-Орлов-ряд13-место22.pdf', label: 'Ряд 13, место 22' },
 ];
 const KEY = new URLSearchParams(location.hash.slice(1)).get('k');
-const CHALLENGES = 5;
+const CHALLENGES = 4;
 
 /* ===== Движок шагов ===== */
-const steps = [intro, gift3, hundred, runaway, flakes, oath, finale];
+const steps = [intro, gift3, hundred, runaway, flakes, finale];
 let cur = 0, cleanup = null;
 try { cur = Math.min(Math.max(parseInt(localStorage.getItem('gift-step')) || 0, 0), steps.length - 1); } catch (e) {}
 
@@ -338,35 +334,7 @@ function flakes(s) {
   cleanup = () => clearInterval(t);
 }
 
-/* ===== 5. Клятва ===== */
-function oath(s) {
-  const items = [
-    'Обещаю смеяться громко, даже если шутка так себе',
-    'Обещаю не опаздывать (ну, сильно не опаздывать)',
-    'Обещаю не снимать весь концерт на телефон. Ну, может, чуть-чуть',
-    'Обещаю пересказать лучшие шутки, чтобы их можно было выдать за свои',
-    'Обещаю больше никогда не жаловаться на 110 кликов',
-  ];
-  s.innerHTML = `
-    <h2>Ой, подарок просит гарантий 📜</h2>
-    <p>Он откроется, только если вы кое-что ему пообещаете. Отметьте <b>все пункты</b>.</p>
-    <div class="oath">${items.map((t, i) => `<label><input type="checkbox" data-i="${i}"><span>${t}</span></label>`).join('')}</div>
-    <div class="quip"></div>
-    <button class="btn" disabled>Клянёмся! ✋</button>`;
-  const boxes = [...s.querySelectorAll('input')], btn = s.querySelector('.btn'), q = s.querySelector('.quip');
-  let doubted = false;
-  const check = () => { btn.disabled = !boxes.every(b => b.checked); };
-  boxes.forEach(b => b.addEventListener('change', () => {
-    if (+b.dataset.i === items.length - 1 && b.checked && !doubted) {
-      doubted = true;
-      setTimeout(() => { b.checked = false; q.textContent = 'Хм, что-то не верится 🤨 Отметьте ещё раз'; check(); }, 500);
-    }
-    check();
-  }));
-  btn.onclick = () => go(6);
-}
-
-/* ===== 6. Финал: конверт и билеты ===== */
+/* ===== 5. Финал: конверт и билеты ===== */
 function finale(s) {
   s.innerHTML = `
     <h2>Наконец-то! 🏆</h2>
