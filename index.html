@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>С наступающим!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Nunito:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#5a3d4a; --muted:#8c7180; --card:#ffffff; --line:#f3dbe5;
+  --accent:#ff7aa2; --accent-d:#e2588a; --gold:#ffd36e; --gold-d:#e9b445; --mint:#8fdcc2;
+  --soft:#fff3f7;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:Nunito,system-ui,sans-serif;color:var(--text);
+  background:#fbe3ec linear-gradient(170deg,#ffd9e6 0%,#f1e1ff 48%,#d9ecff 100%) fixed;
+  overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+}
+body::before,body::after{content:"";position:fixed;border-radius:50%;filter:blur(40px);z-index:0;pointer-events:none}
+body::before{width:260px;height:260px;left:-80px;top:-60px;background:rgba(255,255,255,.7)}
+body::after{width:300px;height:300px;right:-100px;bottom:-80px;background:rgba(255,214,236,.8)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 16px 36px;text-align:center}
+.progress{display:none}
+.stage{
+  width:100%;max-width:440px;animation:in .5s cubic-bezier(.2,1.2,.4,1);
+  background:rgba(255,255,255,.88);border-radius:34px;padding:30px 20px 28px;
+  box-shadow:0 18px 50px rgba(214,120,160,.25),0 2px 0 rgba(255,255,255,.9) inset;
+  border:2px solid #fff;position:relative;
+}
+.stage::before{content:"✿";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:36px;height:36px;line-height:32px;border-radius:50%;background:#fff;color:var(--accent);font-size:20px;box-shadow:0 4px 12px rgba(214,120,160,.25)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+h1,h2{font-family:Comfortaa,Nunito,sans-serif;font-weight:700;color:var(--text)}
+h1{font-size:clamp(26px,7.4vw,36px);line-height:1.2;margin-bottom:14px}
+h2{font-size:clamp(21px,6vw,27px);line-height:1.25;margin-bottom:12px}
+p{color:var(--muted);font-size:17px;line-height:1.5;margin-bottom:18px}
+p b{color:var(--accent-d)}
+.emoji{font-size:88px;line-height:1;margin-bottom:12px;filter:drop-shadow(0 8px 14px rgba(214,120,160,.3))}
+.btn{
+  font:inherit;font-weight:800;font-size:18px;border:0;border-radius:999px;padding:15px 34px;
+  background:linear-gradient(180deg,#ff94b6,var(--accent));color:#fff;cursor:pointer;
+  box-shadow:0 5px 0 var(--accent-d),0 10px 22px rgba(255,122,162,.35);
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .06s,box-shadow .06s;text-decoration:none;display:inline-block
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accent-d),0 4px 10px rgba(255,122,162,.3)}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:default;pointer-events:none}
+.btn.gold{background:linear-gradient(180deg,#ffe08f,var(--gold));color:#6b4a12;box-shadow:0 5px 0 var(--gold-d),0 10px 22px rgba(233,180,69,.35)}
+.btn.gold:active{box-shadow:0 1px 0 var(--gold-d)}
+.gift{font-size:140px;line-height:1;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;display:inline-block;margin:6px 0 18px;filter:drop-shadow(0 12px 18px rgba(214,120,160,.35))}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:rotate(-14deg) scale(1.08)}40%{transform:rotate(12deg) scale(1.08)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.boom{animation:boom .6s forwards}
+@keyframes boom{40%{transform:scale(1.35) rotate(12deg)}100%{transform:scale(0) rotate(-30deg);opacity:0}}
+.dots{display:flex;gap:12px;justify-content:center}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);transition:background .2s,transform .2s}
+.dot.on{background:var(--accent);transform:scale(1.15)}
+.counter{font-family:Comfortaa,sans-serif;font-size:60px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--accent-d)}
+.counter small{font-size:26px;color:var(--muted)}
+.bar{height:14px;border-radius:7px;background:var(--soft);border:2px solid var(--line);overflow:hidden;margin:14px 0 10px}
+.bar i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(90deg,var(--mint),#ffb3cb,var(--accent));transition:width .12s}
+.quip{min-height:52px;font-family:Caveat,cursive;font-weight:700;font-size:26px;line-height:1.1;color:var(--accent-d);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.nest{position:relative;height:200px;margin:0 auto 10px;width:240px}
+.nest .glow{position:absolute;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,200,.45),rgba(255,170,200,0) 70%);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.7}}
+.nest .inner-wrap{position:absolute;left:50%;top:50%;width:130px;height:130px;margin:-65px 0 0 -65px;z-index:2;transition:transform .15s;display:flex;align-items:center;justify-content:center}
+.nest .gift.inner{font-size:110px;margin:0;animation:popout .7s cubic-bezier(.2,1.4,.4,1) both}
+.nest .gift.inner.shake{animation:shake .3s}
+.nest .gift.inner.boom{animation:boom .6s forwards}
+@keyframes popout{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+.nest .scrap{position:absolute;font-size:30px;opacity:0;animation:scrap 1.1s ease-out .15s forwards}
+.nest .s1{left:6px;top:120px;--x:-14px;--r:-35deg}
+.nest .s2{right:14px;top:22px;--x:16px;--r:25deg}
+.nest .s3{left:22px;top:18px;--x:-12px;--r:10deg}
+.nest .s4{right:4px;top:128px;--x:14px;--r:40deg;font-size:24px}
+@keyframes scrap{0%{opacity:0;transform:translateY(60px)}40%{opacity:1}100%{opacity:.9;transform:translate(var(--x),0) rotate(var(--r))}}
+.arena{position:relative;height:min(360px,48vh);border-radius:24px;overflow:hidden;margin-bottom:6px;touch-action:manipulation;background:linear-gradient(180deg,#eef6ff,#fdf0f6);border:2px solid var(--line)}
+.runner{position:absolute;transition:left .16s ease-out,top .16s ease-out;white-space:nowrap}
+.score{font-family:Comfortaa,sans-serif;font-size:22px;font-weight:700;margin-bottom:10px;color:var(--accent-d)}
+.flake{position:absolute;top:-60px;font-size:40px;line-height:1;padding:8px;background:none;border:0;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(calc(min(360px,48vh) + 80px)) rotate(300deg)}}
+.pop{position:absolute;font-family:Comfortaa,sans-serif;font-weight:700;font-size:22px;pointer-events:none;animation:pop .7s forwards}
+@keyframes pop{to{transform:translateY(-40px);opacity:0}}
+.oath{text-align:left;background:var(--soft);border:2px solid var(--line);border-radius:22px;padding:2px 16px;margin-bottom:10px}
+.oath label{display:flex;gap:12px;align-items:flex-start;padding:13px 0;font-size:16px;line-height:1.4;cursor:pointer;border-bottom:2px dotted var(--line)}
+.oath label:last-child{border:0}
+.oath input{width:22px;height:22px;accent-color:var(--accent);flex:none;margin-top:0}
+/* конверт */
+.env{position:relative;width:min(280px,100%);height:180px;margin:118px auto 26px;cursor:pointer;perspective:800px}
+.env .back{position:absolute;inset:0;background:#f48fb1;border-radius:14px}
+.env .letter{position:absolute;left:14px;right:14px;top:10px;height:160px;background:#fffaf3;border-radius:10px;color:var(--text);padding:16px 12px;z-index:2;transition:transform .8s .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.env .letter b{display:block;font-family:Caveat,cursive;font-size:29px;font-weight:700;line-height:1.05}
+.env .letter span{display:block;margin-top:6px;font-weight:800;color:var(--accent-d);font-size:17px}
+.env .front{position:absolute;inset:0;z-index:3;background:#ffb1c9;border-radius:14px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:108px;z-index:4;transform-origin:top;transition:transform .5s ease,z-index 0s .25s}
+.env .flap::before{content:"";position:absolute;inset:0;background:#ff9fbe;border-radius:14px 14px 0 0;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .seal{position:absolute;left:50%;top:84px;transform:translate(-50%,-50%);z-index:5;font-size:40px;transition:opacity .2s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-122px)}
+.env:not(.open){animation:wiggle 2.4s infinite}
+@keyframes wiggle{0%,80%,100%{transform:none}85%{transform:rotate(-3deg)}90%{transform:rotate(3deg)}95%{transform:rotate(-2deg)}}
+.reveal{animation:in .6s ease both}
+.tickets{display:grid;gap:12px;margin:8px 0 20px}
+.ticket{position:relative;display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);border:2px dashed #ffb3cb;border-radius:18px;padding:14px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff}
+.ticket::before{left:-9px}.ticket::after{right:-9px}
+.ticket .t-ico{font-size:32px}
+.ticket .t-txt{flex:1;min-width:0}
+.ticket .t-txt b{display:block;font-size:17px}
+.ticket .t-txt span{display:block;color:var(--muted);font-size:13px;line-height:1.35}
+.ticket .btn{font-size:15px;padding:11px 16px}
+.wish{background:#fffaf3;border:2px solid #fbe6c8;border-radius:22px;padding:18px;text-align:left}
+.wish p{color:var(--text);margin-bottom:10px;font-size:16px}
+.wish p:first-child{font-family:Caveat,cursive;font-size:30px;font-weight:700;line-height:1.1;color:var(--accent-d)}
+.wish p:last-child{margin-bottom:0}
+.err{color:#d6336c;font-weight:700}
+.restart{display:inline-block;margin-top:20px;color:var(--muted);font-size:14px;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer}
+.cf{position:fixed;top:-14px;width:9px;height:14px;z-index:6;pointer-events:none;border-radius:3px;animation:cf linear forwards}
+@keyframes cf{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){.env:not(.open){animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="progress" id="progress" hidden></div>
+<main><div class="stage" id="stage"></div></main>
+
+<script>
+/* ===== Настройки ===== */
+const TICKETS = [
+  { file: 'tickets/ticket1.bin', name: 'Сергей-Орлов-ряд13-место21.pdf', label: 'Ряд 13, место 21' },
+  { file: 'tickets/ticket2.bin', name: 'Сергей-Орлов-ряд13-место22.pdf', label: 'Ряд 13, место 22' },
+];
+const KEY = new URLSearchParams(location.hash.slice(1)).get('k');
+const CHALLENGES = 5;
+
+/* ===== Движок шагов ===== */
+const steps = [intro, gift3, hundred, runaway, flakes, oath, finale];
+let cur = 0, cleanup = null;
+try { cur = Math.min(Math.max(parseInt(localStorage.getItem('gift-step')) || 0, 0), steps.length - 1); } catch (e) {}
+
+function go(i) {
+  if (cleanup) { cleanup(); cleanup = null; }
+  cur = i;
+  try { localStorage.setItem('gift-step', i); } catch (e) {}
+  const old = document.getElementById('stage');
+  const s = document.createElement('div');
+  s.className = 'stage'; s.id = 'stage';
+  old.replaceWith(s);
+  renderProgress();
+  window.scrollTo(0, 0);
+  steps[i](s);
+}
+
+function renderProgress() {
+  const bar = document.getElementById('progress');
+  bar.hidden = true; return; // прогресс не показываем: не выдаём, что это квест
+  bar.hidden = false;
+  let h = '';
+  for (let k = 1; k <= CHALLENGES; k++) {
+    h += `<i class="pip ${k < cur ? 'on' : k === cur ? 'cur' : ''}"></i>`;
+  }
+  bar.innerHTML = h;
+}
+
+const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+const buzz = (ms = 12) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+/* ===== 0. Вступление ===== */
+function intro(s) {
+  s.innerHTML = `
+    <div class="emoji">🎄</div>
+    <h1>Лиза и Соня,<br>с наступающим Новым годом!</h1>
+    <p>Я очень рад, что мы дружим. Спасибо вам за этот год, за смех, разговоры и за то, что вы у меня есть ❤️</p>
+    <p>А ещё у меня для вас кое-что есть…</p>
+    ${KEY ? '' : '<p class="err">Похоже, ссылка скопировалась не полностью. Попросите прислать её ещё раз, иначе подарок в конце не откроется.</p>'}
+    <button class="btn">Далее</button>`;
+  s.querySelector('.btn').onclick = () => go(1);
+}
+
+/* ===== 1. Подарок × 3 ===== */
+function gift3(s) {
+  s.innerHTML = `
+    <h2>Это вам 🎁</h2>
+    <p>Нажмите на подарок <b>3 раза</b>, чтобы его открыть.</p>
+    <button class="gift" aria-label="Подарок">🎁</button>
+    <div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>`;
+  const g = s.querySelector('.gift'), dots = s.querySelectorAll('.dot');
+  let n = 0;
+  g.onclick = () => {
+    if (n >= 3) return;
+    dots[n++].classList.add('on'); buzz();
+    if (n < 3) restart(g, 'shake');
+    else { g.classList.add('boom'); setTimeout(() => go(2), 750); }
+  };
+}
+
+/* ===== 2. Ещё один подарок: 100 (на самом деле 110) кликов ===== */
+function hundred(s) {
+  s.innerHTML = `
+    <h2>Ой… кажется, не получилось 😬</h2>
+    <p>Оказывается, подарок был запакован ещё раз. Внутри <b>ещё один подарок</b>, и этот замотан очень крепко. Нажмите на него <b>100 раз</b>.</p>
+    <div class="nest">
+      <div class="glow"></div>
+      <div class="scrap s1">🎀</div><div class="scrap s2">✨</div><div class="scrap s3">✨</div><div class="scrap s4">🎀</div>
+      <div class="inner-wrap"><button class="gift inner" aria-label="Ещё один подарок">🎁</button></div>
+    </div>
+    <div class="counter"><span id="n">0</span><small>/<span id="goal">100</span></small></div>
+    <div class="bar"><i></i></div>
+    <div class="quip">Жмите на подарок. Много раз.</div>`;
+  const nEl = s.querySelector('#n'), goalEl = s.querySelector('#goal'),
+        bar = s.querySelector('.bar i'), quip = s.querySelector('.quip'),
+        btn = s.querySelector('.inner'), wrap = s.querySelector('.inner-wrap');
+  const QUIPS = {
+    1: 'Ну погнали!', 10: 'Это только разминка', 20: 'Пальцы ещё живы?',
+    30: 'Лиза, передай телефон Соне 📱', 42: 'Соня, не сдавайся!',
+    50: 'Половина! Можно глоток шампанского 🥂', 60: 'Теперь опять Лиза',
+    69: 'nice', 77: 'Подарок уже немного шевелится…', 85: 'Это не баг, это фича',
+    95: 'Ещё пять!!!', 99: 'ПОСЛЕДНИЙ!!!',
+    103: 'Да-да, про 100 это была шутка', 107: 'Ну всё, точно последние', 109: 'Ещё одиииин',
+  };
+  let n = 0, goal = 100, extended = false, locked = false;
+  btn.onclick = () => {
+    if (locked) return;
+    n++; buzz(8);
+    nEl.textContent = n;
+    bar.style.width = (n / goal * 100) + '%';
+    wrap.style.transform = `scale(${1 + Math.min(n, 110) / 110 * 0.25})`; // подарок «раздувается»
+    restart(btn, 'shake');
+    if (QUIPS[n]) quip.textContent = QUIPS[n];
+    if (n === goal && !extended) {
+      extended = true; locked = true;
+      quip.textContent = 'Хм… подарок заело. Ещё 10 для надёжности 🙃';
+      setTimeout(() => { goal = 110; goalEl.textContent = goal; bar.style.width = (n / goal * 100) + '%'; locked = false; }, 1400);
+    } else if (n === goal) {
+      locked = true;
+      btn.classList.add('boom');
+      quip.textContent = 'Есть! Подарок поддался 🎉';
+      setTimeout(() => go(3), 1300);
+    }
+  };
+}
+
+/* ===== 3. Убегающий подарок ===== */
+function runaway(s) {
+  s.innerHTML = `
+    <h2>Ой, подарок сбежал! 🏃</h2>
+    <p>Кажется, ему не понравилось, что его так долго тыкали. Поймайте его!</p>
+    <div class="arena"><button class="btn gold runner">🎁 Поймай меня</button></div>
+    <div class="quip"></div>`;
+  const arena = s.querySelector('.arena'), b = s.querySelector('.runner'), q = s.querySelector('.quip');
+  const NEED = 8;
+  const LINES = ['Мимо!', 'Хе-хе', 'Не поймаешь!', 'Слишком медленно 😜', 'Ой, чуть не попался', 'Почти!', 'Уф, я устаю…', 'Ладно-ладно, сдаюсь'];
+  let tries = 0, lastJump = 0;
+  requestAnimationFrame(() => {
+    b.style.left = (arena.clientWidth - b.offsetWidth) / 2 + 'px';
+    b.style.top = (arena.clientHeight - b.offsetHeight) / 2 + 'px';
+  });
+  function jump() {
+    const W = arena.clientWidth - b.offsetWidth, H = arena.clientHeight - b.offsetHeight;
+    let x, y, guard = 0;
+    do { x = Math.random() * W; y = Math.random() * H; }
+    while (Math.hypot(x - b.offsetLeft, y - b.offsetTop) < Math.min(W, H) * 0.45 && ++guard < 40);
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    lastJump = Date.now();
+  }
+  function flee(e) {
+    if (tries >= NEED) return;
+    e.preventDefault();
+    tries++; buzz();
+    q.textContent = LINES[tries - 1];
+    jump();
+    if (tries >= NEED) b.textContent = '😮‍💨 Ну бери уже';
+  }
+  b.addEventListener('pointerdown', flee);
+  b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') flee(e); });
+  b.onclick = () => { if (tries >= NEED && Date.now() - lastJump > 350) { b.disabled = true; q.textContent = 'Поймали! 🎉'; setTimeout(() => go(4), 700); } };
+}
+
+/* ===== 4. Ловим снежинки ===== */
+function flakes(s) {
+  const GOAL = 15;
+  s.innerHTML = `
+    <h2>Ой, пока мы его ловили, подарок завалило снегом ❄️</h2>
+    <p>Чтобы откопать, соберите <b>${GOAL} снежинок</b>.<br>Огоньки 🔥 не трогать: они растапливают собранное!</p>
+    <div class="score">❄️ <span>0</span> / ${GOAL}</div>
+    <div class="arena"></div>`;
+  const arena = s.querySelector('.arena'), score = s.querySelector('.score span');
+  let n = 0, done = false;
+  function popText(x, y, text, color) {
+    const p = document.createElement('div');
+    p.className = 'pop'; p.textContent = text; p.style.left = x + 'px'; p.style.top = y + 'px'; p.style.color = color;
+    arena.append(p); p.addEventListener('animationend', () => p.remove());
+  }
+  function spawn() {
+    if (done) return;
+    const fire = Math.random() < (n >= 8 ? 0.5 : 0.4); // ближе к цели огоньков ещё больше
+    const f = document.createElement('button');
+    f.className = 'flake'; f.textContent = fire ? '🔥' : '❄️';
+    f.setAttribute('aria-label', fire ? 'Огонёк' : 'Снежинка');
+    f.style.left = Math.random() * (arena.clientWidth - 56) + 'px';
+    f.style.animationDuration = (fire ? 1.8 + Math.random() * 0.8 : 1.4 + Math.random() * 0.9) + 's';
+    f.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      if (done) return;
+      const r = f.getBoundingClientRect(), a = arena.getBoundingClientRect();
+      const x = r.left - a.left, y = r.top - a.top;
+      f.remove(); buzz();
+      if (fire) { n = Math.max(0, n - 2); popText(x, y, '−2', '#e2588a'); }
+      else { n++; popText(x, y, '+1', '#5aa9e6'); }
+      score.textContent = n;
+      if (n >= GOAL) {
+        done = true;
+        arena.querySelectorAll('.flake').forEach(el => el.remove());
+        score.parentElement.innerHTML = 'Готово! Руки ледяные, зато справились 🧤';
+        setTimeout(() => go(5), 1200);
+      }
+    });
+    f.addEventListener('animationend', () => f.remove());
+    arena.append(f);
+  }
+  const t = setInterval(spawn, 380);
+  spawn();
+  cleanup = () => clearInterval(t);
+}
+
+/* ===== 5. Клятва ===== */
+function oath(s) {
+  const items = [
+    'Обещаю смеяться громко, даже если шутка так себе',
+    'Обещаю не опаздывать (ну, сильно не опаздывать)',
+    'Обещаю не снимать весь концерт на телефон. Ну, может, чуть-чуть',
+    'Обещаю пересказать лучшие шутки, чтобы их можно было выдать за свои',
+    'Обещаю больше никогда не жаловаться на 110 кликов',
+  ];
+  s.innerHTML = `
+    <h2>Ой, подарок просит гарантий 📜</h2>
+    <p>Он откроется, только если вы кое-что ему пообещаете. Отметьте <b>все пункты</b>.</p>
+    <div class="oath">${items.map((t, i) => `<label><input type="checkbox" data-i="${i}"><span>${t}</span></label>`).join('')}</div>
+    <div class="quip"></div>
+    <button class="btn" disabled>Клянёмся! ✋</button>`;
+  const boxes = [...s.querySelectorAll('input')], btn = s.querySelector('.btn'), q = s.querySelector('.quip');
+  let doubted = false;
+  const check = () => { btn.disabled = !boxes.every(b => b.checked); };
+  boxes.forEach(b => b.addEventListener('change', () => {
+    if (+b.dataset.i === items.length - 1 && b.checked && !doubted) {
+      doubted = true;
+      setTimeout(() => { b.checked = false; q.textContent = 'Хм, что-то не верится 🤨 Отметьте ещё раз'; check(); }, 500);
+    }
+    check();
+  }));
+  btn.onclick = () => go(6);
+}
+
+/* ===== 6. Финал: конверт и билеты ===== */
+function finale(s) {
+  s.innerHTML = `
+    <h2>Наконец-то! 🏆</h2>
+    <p>Подарок сдался. Внутри конверт, откройте его.</p>
+    <div class="env" role="button" aria-label="Открыть конверт" tabindex="0">
+      <div class="back"></div>
+      <div class="letter"><b>Вы идёте на концерт Сергея Орлова! 🎤</b><span>15 декабря</span></div>
+      <div class="front"></div>
+      <div class="flap"></div>
+      <div class="seal">🎄</div>
+    </div>
+    <div id="after" hidden>
+      <div class="tickets reveal"></div>
+      <div class="wish reveal">
+        <p>С наступающим, девочки! 🎄</p>
+        <p>Вы только что потратили десять минут жизни и 110 кликов на подарок, который можно было просто переслать в Телеграме. Поздравляю: к 2027 году вы полностью готовы. Там будет примерно так же.</p>
+        <p>Дарю вам Сергея Орлова. Пусть хоть кто-то в этом году пошутит смешнее меня: профессионалу простительно.</p>
+        <p>На Новый год мы не увидимся, поэтому подарок приходит заранее. Считайте это предоплатой за то, что вы будете скучать.</p>
+        <p>15 декабря смейтесь громче всех. И пусть в 2027-м сбудется всё, что вы загадаете, особенно то, что загадано не под шампанское. ❤️</p>
+      </div>
+      <button class="restart">Открыть подарок заново</button>
+    </div>`;
+  const env = s.querySelector('.env'), after = s.querySelector('#after');
+  const open = () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open'); buzz(30);
+    setTimeout(confetti, 700);
+    setTimeout(() => { after.hidden = false; loadTickets(s.querySelector('.tickets')); }, 1300);
+  };
+  env.onclick = open;
+  env.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } };
+  s.querySelector('.restart').onclick = () => go(0);
+}
+
+function b64uToBytes(str) {
+  str = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (str.length % 4) str += '=';
+  return Uint8Array.from(atob(str), c => c.charCodeAt(0));
+}
+
+async function loadTickets(box) {
+  box.innerHTML = TICKETS.map(t => `
+    <div class="ticket">
+      <span class="t-ico">🎟️</span>
+      <div class="t-txt"><b>${t.label}</b><span>15 декабря, 20:00 · партер</span></div>
+      <a class="btn gold" aria-disabled="true">…</a>
+    </div>`).join('');
+  const links = box.querySelectorAll('a');
+  const fail = msg => { box.insertAdjacentHTML('beforeend', `<p class="err">${msg}</p>`); links.forEach(a => a.textContent = '—'); };
+  if (!KEY) return fail('Ссылка скопировалась не полностью, поэтому билеты не открываются. Попросите прислать её ещё раз.');
+  try {
+    const key = await crypto.subtle.importKey('raw', b64uToBytes(KEY), 'AES-GCM', false, ['decrypt']);
+    for (let i = 0; i < TICKETS.length; i++) {
+      const res = await fetch(TICKETS[i].file, { cache: 'no-store' });
+      if (!res.ok) throw new Error('fetch ' + res.status);
+      const buf = new Uint8Array(await res.arrayBuffer());
+      const pdf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, key, buf.slice(12));
+      const a = links[i];
+      a.href = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+      a.download = TICKETS[i].name;
+      a.textContent = 'Скачать';
+      a.removeAttribute('aria-disabled');
+    }
+  } catch (e) {
+    console.error(e);
+    fail('Не получилось открыть билеты. Проверьте, что ссылка скопирована целиком.');
+  }
+}
+
+function confetti() {
+  const colors = ['#ff7aa2', '#ffd36e', '#8fdcc2', '#b9a6ff', '#9fd0ff', '#ffb3cb'];
+  for (let i = 0; i < 130; i++) {
+    const p = document.createElement('i');
+    p.className = 'cf';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.background = colors[i % colors.length];
+    p.style.animationDuration = 2.2 + Math.random() * 2 + 's';
+    p.style.animationDelay = Math.random() * 0.6 + 's';
+    p.style.setProperty('--dx', (Math.random() * 240 - 120) + 'px');
+    p.style.setProperty('--rot', (Math.random() * 1080 - 540) + 'deg');
+    document.body.append(p);
+    p.addEventListener('animationend', () => p.remove());
+  }
+}
+
+/* ===== Снег на фоне ===== */
+(function snow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+  let W, H;
+  const flakes = [];
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize(); addEventListener('resize', resize);
+  for (let i = 0; i < 90; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.4 + 0.8, s: Math.random() * 0.6 + 0.3, d: Math.random() * 6.28 });
+  (function tick() {
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(255,255,255,.95)';
+    cx.shadowColor = 'rgba(170,150,220,.55)'; cx.shadowBlur = 4;
+    for (const f of flakes) {
+      f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.35;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.28); cx.fill();
+    }
+    requestAnimationFrame(tick);
+  })();
+})();
+
+go(cur);
+</script>
+</body>
+</html>
